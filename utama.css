@@ -12,7 +12,8 @@ a { color: inherit; text-underline-offset: .3em; }
 
 .atas { position: fixed; z-index: 5; right: var(--tepi); top: 18px; display: flex; padding: 4px; border-radius: 27px; background: #ffffffe6; }
 .atas a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 23px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: color .2s, background .2s; }
-.atas a:hover { color: var(--biru); background: #1f45d112; }
+@media (hover: hover) { .atas a:hover { color: var(--biru); background: #1f45d112; } }
+.atas a[aria-current] { color: #fff; background: var(--biru); }
 
 .tentang { position: relative; isolation: isolate; overflow: clip; height: 100svh; min-height: 620px; display: flex; align-items: center; padding: 0 var(--tepi); background: var(--dinding); }
 .kenal { display: grid; justify-items: start; gap: clamp(20px, 2.2vw, 32px); width: 46%; } .kenal p { max-width: 31rem; font-size: 1.2rem; color: #3b414d; }
