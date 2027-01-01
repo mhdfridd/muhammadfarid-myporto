@@ -74,16 +74,14 @@ putar(tani, [['Lahan terlihat di beranda', 2400], ['Cek cuaca sebelum ke kebun',
 
 /* Penanda menu mengikuti bagian yang sedang dilihat. Pengalaman ikut Sertifikat. */
 {
-  const menu = [...document.querySelectorAll('.atas a')], bagian = menu.map((a) => document.querySelector(a.hash));
-  let antre = false;
+  const menu = [...document.querySelectorAll('.atas a')], bagian = menu.map((a) => document.querySelector(a.hash)), akhir = menu.length - 1;
   const tandai = () => {
-    antre = false;
-    const mentok = bagian.at(-1).getBoundingClientRect().bottom <= innerHeight + 90;
-    const ke = mentok ? menu.length - 1 : Math.max(0, bagian.findLastIndex((b) => b.getBoundingClientRect().top <= innerHeight * .45));
+    let ke = 0;
+    bagian.forEach((b, i) => { if (b.getBoundingClientRect().top <= innerHeight * .45) ke = i; });
+    if (bagian[akhir].getBoundingClientRect().bottom <= innerHeight + 90) ke = akhir;
     menu.forEach((a, i) => { if (i === ke) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
-  const minta = () => { if (!antre) { antre = true; requestAnimationFrame(tandai); } };
-  addEventListener('scroll', minta, { passive: true });
-  addEventListener('resize', minta);
+  addEventListener('scroll', tandai, { passive: true });
+  addEventListener('resize', tandai);
   tandai();
 }
